@@ -1,5 +1,5 @@
 class config:
-    debug=True
+    debug              = True
     loggerTextFilePath = 'logs/logger.log'
     loggerEnable       = True
-    c         = './Music'
+    music_path         = './Music'

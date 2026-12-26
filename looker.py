@@ -18,9 +18,14 @@ class album_looker(artist_lens, lrclib):
     def _create_lrc_file(self, track_data:dict, lryics_text:str):
         _track_number        = track_data.get('track', {}).get('track_number')
         _track_name          = track_data.get('track', {}).get('track_name')
+        _artist_name          = track_data.get('track', {}).get('artist_name')
         _track_path          = track_data.get('path')
         _track_number_format = f"0{_track_number}" if _track_number <= 9 else _track_number
-        filename             = f'{_track_number_format}. {_track_name}.lrc'
+        
+        if _artist_name:
+            filename = f'{_track_number_format}. {_artist_name} - {_track_name}.lrc'
+        else:
+            filename = f'{_track_number_format}. {_track_name}.lrc'
         
         with open(os.path.join(_track_path, filename), 'x', encoding='utf-8') as lrc_file:
             lrc_file.write(lryics_text)
